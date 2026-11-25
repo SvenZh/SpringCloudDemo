@@ -74,43 +74,43 @@ public class ResourceServerConfig {
                         // 禁用浏览器或代理headers缓存
                         .cacheControl(HeadersConfigurer.CacheControlConfig::disable))
                 .csrf(csrf -> csrf.disable())
-                // OAuth2客户端, 通过IdP登录
-                // 发起授权请求/oauth2/authorization/{registrationId}
-                // 授权回调请求/login/oauth2/code/{registrationId}
-                .oauth2Login(oauth2 -> oauth2
-                        .authorizationEndpoint(authorizationEndpoint -> 
-                            // 自定义发起授权请求路径
-                            authorizationEndpoint.baseUri("/oauth2/authorization")
-                        )
-                        // 登录页
-                        .loginPage("/login")
-                        // 登录成功后跳转页
-                        .defaultSuccessUrl("/home", true)
-                        // 登录失败后跳转页
-                        .failureUrl("/error")
-                        .userInfoEndpoint(userInfo -> userInfo
-                                // .userService(oauth2UserService())
-                                .oidcUserService(oidcUserService())
-                        )
-                )
-                .logout(logout -> logout
-                        // .logoutUrl("/logout")
-                        // .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler())
-                        .invalidateHttpSession(true)
-                        .clearAuthentication(true)
-                        .deleteCookies("JSESSIONID")
-                )
+                // // OAuth2客户端, 通过IdP登录
+                // // 发起授权请求/oauth2/authorization/{registrationId}
+                // // 授权回调请求/login/oauth2/code/{registrationId}
+                // .oauth2Login(oauth2 -> oauth2
+                //         .authorizationEndpoint(authorizationEndpoint -> 
+                //             // 自定义发起授权请求路径
+                //             authorizationEndpoint.baseUri("/oauth2/authorization")
+                //         )
+                //         // 登录页
+                //         .loginPage("/login")
+                //         // 登录成功后跳转页
+                //         .defaultSuccessUrl("/home", true)
+                //         // 登录失败后跳转页
+                //         .failureUrl("/error")
+                //         .userInfoEndpoint(userInfo -> userInfo
+                //                 // .userService(oauth2UserService())
+                //                 .oidcUserService(oidcUserService())
+                //         )
+                // )
+                // .logout(logout -> logout
+                //         // .logoutUrl("/logout")
+                //         // .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler())
+                //         .invalidateHttpSession(true)
+                //         .clearAuthentication(true)
+                //         .deleteCookies("JSESSIONID")
+                // )
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/error")))
                 ;
 
         return httpSecurity.build();
     }
 
-    @Bean
-    public OAuth2UserService<OidcUserRequest, OidcUser> oidcUserService() {
-        final OidcUserService delegate = new OidcUserService();
-        return (userRequest) -> delegate.loadUser(userRequest);
-    }
+    // @Bean
+    // public OAuth2UserService<OidcUserRequest, OidcUser> oidcUserService() {
+    //     final OidcUserService delegate = new OidcUserService();
+    //     return (userRequest) -> delegate.loadUser(userRequest);
+    // }
 
     // @Bean
     // public OAuth2UserService<OAuth2UserRequest, OAuth2User> oauth2UserService() {
@@ -119,25 +119,25 @@ public class ResourceServerConfig {
     //     return (userRequest) -> delegate.loadUser(userRequest);
     // }
 
-    @Bean
-    public ClientRegistrationRepository clientRegistrationRepository(OAuth2ServerProperties oAuth2ServerPropertie) {
-        return new InMemoryClientRegistrationRepository(myClientRegistration(oAuth2ServerPropertie));
-    }
+    // @Bean
+    // public ClientRegistrationRepository clientRegistrationRepository(OAuth2ServerProperties oAuth2ServerPropertie) {
+    //     return new InMemoryClientRegistrationRepository(myClientRegistration(oAuth2ServerPropertie));
+    // }
 
-    private ClientRegistration myClientRegistration(OAuth2ServerProperties oAuth2ServerPropertie) {
-        return ClientRegistration.withRegistrationId("myResourceServer")
-            .clientId("openIdClient")
-            .clientSecret("openIdClient")
-            .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
-            .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-            .redirectUri("http://localhost:10050/login/oauth2/code/myResourceServer")
-            .scope("openid", "image", "name", "phone")
-            .authorizationUri(oAuth2ServerPropertie.getAuthorizationUri())
-            .tokenUri(oAuth2ServerPropertie.getTokenUri())
-            .userInfoUri(oAuth2ServerPropertie.getUserInfoUri())
-            .userNameAttributeName(IdTokenClaimNames.SUB)
-            .jwkSetUri(oAuth2ServerPropertie.getJwkSetUri())
-            .clientName("Sven")
-            .build();
-    }
+    // private ClientRegistration myClientRegistration(OAuth2ServerProperties oAuth2ServerPropertie) {
+    //     return ClientRegistration.withRegistrationId("myResourceServer")
+    //         .clientId("openIdClient")
+    //         .clientSecret("openIdClient")
+    //         .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+    //         .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
+    //         .redirectUri("http://localhost:10050/login/oauth2/code/myResourceServer")
+    //         .scope("openid", "image", "name", "phone")
+    //         .authorizationUri(oAuth2ServerPropertie.getAuthorizationUri())
+    //         .tokenUri(oAuth2ServerPropertie.getTokenUri())
+    //         .userInfoUri(oAuth2ServerPropertie.getUserInfoUri())
+    //         .userNameAttributeName(IdTokenClaimNames.SUB)
+    //         .jwkSetUri(oAuth2ServerPropertie.getJwkSetUri())
+    //         .clientName("Sven")
+    //         .build();
+    // }
 }

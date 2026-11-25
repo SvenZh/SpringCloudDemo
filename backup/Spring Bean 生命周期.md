@@ -19,11 +19,11 @@
   - ApplicationListenerDetector：记录是否单例bean
 
 ## BeanDefinition 处理阶段  
-- BeanFactoryPostProcessor：读取BeanDefiniion数据，并且可以根据需要进行修改
+- BeanFactoryPostProcessor.postProcessBeanFactory：读取、修改已注册的 BeanDefinition
+  - BeanDefinitionRegistryPostProcessor.postProcessBeanDefinitionRegistry：读取、新增、修改、删除 BeanDefinition
+    - ConfigurationClassPostProcessor：解析 @Configuration、@ComponentScan、@Import、@ImportResource、@PropertySource
 - PropertySourcesPlaceholderConfigurer：解析配置文件中的 ${...} 占位符，并注册解析器，由PropertyPlaceholderAutoConfiguration自动配置
-- BeanDefinitionRegistryPostProcessor.postProcessBeanDefinitionRegistry：读取BeanDefiniion数据，并且可以根据需要进行修改，手动注册Bean
-  - ConfigurationClassPostProcessor：解析 @Configuration、@ComponentScan、@Import、@ImportResource、@PropertySource
-
+  
 ## BeanDefinition 存储
 - BeanDefinitionRegistry (接口)
   - DefaultListableBeanFactory (主要实现类)
@@ -36,7 +36,7 @@
   - 实例化（Instantiation）
     - 通过反射调用构造方法创建对象实例
     - 此时对象已创建，但属性都为默认值（null、0等）
-    - 可以通过 InstantiationAwareBeanPostProcessor 干预
+    - 可以通过 `InstantiationAwareBeanPostProcessor` 干预
   - 属性赋值（Populate）
     - 依赖注入（@Autowired、@Resource、@Value等）
     - 可以通过 InstantiationAwareBeanPostProcessor.postProcessProperties 干预
@@ -45,7 +45,7 @@
     - 执行 Aware 接口回调
     - 执行 BeanPostProcessor.postProcessBeforeInitialization
     - 执行 @PostConstruct、InitializingBean、init-method
-    - 执行 BeanPostProcessor.postProcessAfterInitialization
+    - 执行 BeanPostProcessor.postProcessAfterInitialization (生成AOP代理)
     - 此时 Bean 已完全准备就绪，可以使用
   - 销毁（Destruction）
     - 容器关闭时执行
@@ -95,7 +95,7 @@
     - ImportAwareBeanPostProcessor：处理 ImportAware
     - ConfigurationPropertiesBindingPostProcessor 处理 @ConfigurationProperties 属性绑定
     - 其他自定义 BeanPostProcessor：用户自定义扩展
-    - SmartInitializingSingleton.afterSingletonsInstantiated：在所有单例Bean的postProcessAfterInitialization之后初始化后回调
+    - SmartInitializingSingleton.afterSingletonsInstantiated：在所有非懒加载单例Bean的postProcessAfterInitialization之后初始化后回调
       - EventListenerMethodProcessor：扫描 @EventListener 方法, 创建 ApplicationListener 适配器，并添加到ApplicationEventMulticaster
 
 ## 启动完成后
@@ -105,7 +105,9 @@
 - 发布ApplicationReadyEvent事件
 
 ## 销毁
-- DestructionAwareBeanPostProcessor.postProcessBeforeDestruction：销毁前回调做资源清理、连接关闭（作用范围为所有Bean，其它为单个Bean）
+- DestructionAwareBeanPostProcessor
+  - requiresDestruction：判断Bean是否需要执行销毁前回调
+  - postProcessBeforeDestruction：销毁前回调做资源清理、连接关闭（作用范围为所有Bean，其它为单个Bean）
 - InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction：处理@PreDestroy 
 - DisposableBean.destroy()：实现 DisposableBean 接口
 - destroy-method：自定义销毁方法```@Bean(destroyMethod = "cleanup")```
@@ -116,3 +118,20 @@
 - 属性赋值阶段异常：BeanCreationException
 - 初始化阶段异常：BeanInitializationException
 - 销毁阶段异常：记录日志，不影响其他 Bean 销毁
+
+## 启动事件顺序表
+- ApplicationStartingEvent：SpringApplication.run 刚执行，环境与容器都未就绪
+- ApplicationEnvironmentPreparedEvent：Environment 可用，但容器尚未创建
+- ApplicationContextInitializedEvent：容器已创建并调用过 ApplicationContextInitializer，但 Bean 定义尚未加载
+- ApplicationPreparedEvent：容器已准备好，即将进入 refresh()，此时还没有实例化任何业务 Bean
+- （进入 refresh() → bean生命周期）
+- ContextRefreshedEvent：容器刷新完成，所有非懒加载单例 Bean 已创建并初始化完毕
+- ApplicationStartedEvent：容器已刷新，但 ApplicationRunner / CommandLineRunner 尚未调用
+- （执行所有 ApplicationRunner 和 CommandLineRunner）
+- ApplicationReadyEvent：所有 Runner 执行完毕，应用就绪可服务请求
+- ApplicationFailedEvent：启动失败事件
+
+
+## 其他
+- BeanDefinitionHolder definitionHolder = new BeanDefinitionHolder(beanDefinition, beanName);
+- BeanDefinitionReaderUtils.registerBeanDefinition(definitionHolder, registry);
