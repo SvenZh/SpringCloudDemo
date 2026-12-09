@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 @Configuration
 @EnableAsync
 @Slf4j
-public class AsyncThreadConfig implements AsyncConfigurer {
+public class AsyncPlatformThreadConfig implements AsyncConfigurer {
 
     @Override
     @Nullable
@@ -25,6 +25,8 @@ public class AsyncThreadConfig implements AsyncConfigurer {
         executor.setMaxPoolSize(20);
         executor.setQueueCapacity(100);
         executor.setThreadNamePrefix("AsyncTask-");
+        executor.setWaitForTasksToCompleteOnShutdown(true);         //  等待队列任务执行完成
+        executor.setAwaitTerminationSeconds(60);
         executor.initialize();
         return executor;
     }

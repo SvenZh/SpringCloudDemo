@@ -23,7 +23,7 @@
 		<mysql-drive.version>8.0.33</mysql-drive.version>
 		<druid.version>1.2.16</druid.version>
 		<redis.version>3.1.1</redis.version>
-		<apache.camel.version>3.10.0</apache.camel.version>
+		<apache.camel.version>4.18.0</apache.camel.version>
 		<oauth2-authorization-server.version>1.5.8</oauth2-authorization-server.version>
 		<caffeine.version>3.2.0</caffeine.version>
 		<hutool.version>5.8.29</hutool.version>
@@ -49,6 +49,13 @@
 
 	<dependencyManagement>
 		<dependencies>
+            <dependency>
+                <groupId>org.apache.camel.springboot</groupId>
+                <artifactId>camel-spring-boot-bom</artifactId>
+                <version>${apache.camel.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-dependencies</artifactId>
