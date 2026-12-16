@@ -43,6 +43,7 @@ import org.springframework.security.oauth2.server.authorization.token.Delegating
 import org.springframework.security.oauth2.server.authorization.token.JwtGenerator;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2RefreshTokenGenerator;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
+import org.springframework.security.oauth2.server.authorization.web.OAuth2ClientAuthenticationFilter;
 import org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthentication;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
@@ -68,6 +69,7 @@ import com.sven.auth.token.CustomeOAuth2TokenCustomizer;
 import com.sven.auth.token.generator.CustomOAuth2AuthorizationCodeGenerator;
 import com.sven.auth.token.generator.CustomeOAuth2AccessTokenGenerator;
 import com.sven.common.constant.SecurityConstants;
+import com.sven.common.filter.MdcFilter;
 import com.sven.common.security.OAuth2ServerProperties;
 import com.sven.common.security.UserInfo;
 
@@ -114,6 +116,7 @@ public class WebSecurityConfiguration {
     @Order(1)
     public SecurityFilterChain configure(HttpSecurity httpSecurity, OAuth2AuthorizationService authorizationService,
             RedisTemplate<String, Object> redisTemplate, ObjectMapper objectMapper) throws Exception {
+        httpSecurity.addFilterBefore(new MdcFilter(), UsernamePasswordAuthenticationFilter.class);
         // 短信登录验证码过滤器
         httpSecurity.addFilterBefore(new ValidateCodeFilter(redisTemplate), UsernamePasswordAuthenticationFilter.class);
         OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = OAuth2AuthorizationServerConfigurer.authorizationServer();

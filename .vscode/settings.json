@@ -1,5 +1,5 @@
 {
     "java.dependency.syncWithFolderExplorer": false,
     "java.configuration.updateBuildConfiguration": "interactive",
-    "java.compile.nullAnalysis.mode": "disabled"
+    "java.checkstyle.configuration": "${workspaceFolder}\\checkStyle.xml",
 }

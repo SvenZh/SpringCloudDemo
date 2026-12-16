@@ -4,18 +4,17 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.sven.common.filter.DemoFilter;
+import com.sven.common.filter.MdcFilter;
 
 @Configuration
 public class FilterConfig {
 
     @Bean
-    public FilterRegistrationBean<DemoFilter> demoFilter() {
-        FilterRegistrationBean<DemoFilter> registration = new FilterRegistrationBean<>();
-        registration.setFilter(new DemoFilter());
-        registration.setName("demoFilter");
+    public FilterRegistrationBean<MdcFilter> demoFilter() {
+        FilterRegistrationBean<MdcFilter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new MdcFilter());
+        registration.setName("mdcFilter");
         registration.addUrlPatterns("/*");
-        registration.setOrder(1);
         
         return registration;
     }

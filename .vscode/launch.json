@@ -2,51 +2,7 @@
     "configurations": [
         {
             "type": "java",
-            "name": "BusinessServiceApplication",
-            "request": "launch",
-            "mainClass": "com.sven.business.BusinessServiceApplication",
-            "projectName": "business-server",
-            "vmArgs": [
-                "-Dsentinel.transport.port=8719",
-                "-Dsentinel.dashboard.host=127.0.0.1",
-                "-Dsentinel.dashboard.port=8858",
-                "-Dspring.profiles.active=dev",
-                "-Dfile.encoding=UTF-8",
-                "-Dnacos.host=127.0.0.1",
-                "-Dnacos.port=8848",
-                "-Dnacos.namespace=3_5_x",
-                "-Dnacos.username=nacos",
-                "-Dnacos.password=nacos",
-                "-javaagent:E:\\personal\\skywalking\\skywalking-agent\\skywalking-agent.jar",
-                "-Dskywalking.agent.service_name=business-server",
-                "-Dskywalking.collector.backend_service=127.0.0.1:11800"
-            ]
-        },
-        {
-            "type": "java",
-            "name": "AuthApplication",
-            "request": "launch",
-            "mainClass": "com.sven.auth.AuthApplication",
-            "projectName": "auth-server",
-            "vmArgs": [
-                "-Dsentinel.transport.port=8719",
-                "-Dsentinel.dashboard.host=127.0.0.1",
-                "-Dsentinel.dashboard.port=8858",
-                "-Dspring.profiles.active=dev",
-                "-Dfile.encoding=UTF-8",
-                "-Dnacos.host=127.0.0.1",
-                "-Dnacos.port=8848",
-                "-Dnacos.namespace=3_5_x",
-                "-Dnacos.username=nacos",
-                "-Dnacos.password=nacos",                
-                "-javaagent:E:\\personal\\skywalking\\skywalking-agent\\skywalking-agent.jar",
-                "-Dskywalking.agent.service_name=auth-server",
-                "-Dskywalking.collector.backend_service=127.0.0.1:11800"
-            ]
-        },
-        {
-            "type": "java",
-            "name": "SystemServiceApplication",
+            "name": "system-server",
             "request": "launch",
             "mainClass": "com.sven.system.SystemServiceApplication",
             "projectName": "system-server",
@@ -68,7 +24,51 @@
         },
         {
             "type": "java",
-            "name": "BatchApplication",
+            "name": "business-server",
+            "request": "launch",
+            "mainClass": "com.sven.business.BusinessServiceApplication",
+            "projectName": "business-server",
+            "vmArgs": [
+                "-Dsentinel.transport.port=8719",
+                "-Dsentinel.dashboard.host=127.0.0.1",
+                "-Dsentinel.dashboard.port=8858",
+                "-Dspring.profiles.active=dev",
+                "-Dfile.encoding=UTF-8",
+                "-Dnacos.host=127.0.0.1",
+                "-Dnacos.port=8848",
+                "-Dnacos.namespace=3_5_x",
+                "-Dnacos.username=nacos",
+                "-Dnacos.password=nacos",
+                "-javaagent:E:\\personal\\skywalking\\skywalking-agent\\skywalking-agent.jar",
+                "-Dskywalking.agent.service_name=business-server",
+                "-Dskywalking.collector.backend_service=127.0.0.1:11800"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "auth-server",
+            "request": "launch",
+            "mainClass": "com.sven.auth.AuthApplication",
+            "projectName": "auth-server",
+            "vmArgs": [
+                "-Dsentinel.transport.port=8719",
+                "-Dsentinel.dashboard.host=127.0.0.1",
+                "-Dsentinel.dashboard.port=8858",
+                "-Dspring.profiles.active=dev",
+                "-Dfile.encoding=UTF-8",
+                "-Dnacos.host=127.0.0.1",
+                "-Dnacos.port=8848",
+                "-Dnacos.namespace=3_5_x",
+                "-Dnacos.username=nacos",
+                "-Dnacos.password=nacos",
+                "-javaagent:E:\\personal\\skywalking\\skywalking-agent\\skywalking-agent.jar",
+                "-Dskywalking.agent.service_name=auth-server",
+                "-Dskywalking.collector.backend_service=127.0.0.1:11800"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "batch-server",
             "request": "launch",
             "mainClass": "com.sven.batch.BatchApplication",
             "projectName": "batch-server",

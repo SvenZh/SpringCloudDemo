@@ -8,17 +8,20 @@ import com.sven.common.domain.message.ResponseMessage;
 import com.sven.common.dubbo.server.IUserService;
 import com.sven.common.vo.UserVO;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Primary
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
+@Slf4j
 public class UserDetailsServiceImpl implements CustomUserDetailsService {
 
     private final IUserService userService;
 
     @Override
     public UserDetails loadUserByUsername(String username) {
+        log.info("获取用户信息DUBBO接口：{}", username);
         ResponseMessage<UserVO> remoteResponse = userService.retrieveUserInfoByName(username);
 
         return getUserDetails(remoteResponse);

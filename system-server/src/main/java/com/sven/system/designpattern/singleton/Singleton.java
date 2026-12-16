@@ -26,7 +26,7 @@ public class Singleton {
         return instance;
     }
 
-    // 静态内部类：同一个加载器下，一个类型只会初始化一次
+    // 静态内部类：被动加载方式
     public static class SingletonHolder{
         private static final Singleton INSTANCE = new Singleton();
     }

@@ -17,9 +17,9 @@
 		<spring.cloud.version>2025.0.3</spring.cloud.version>
 		<spring.cloud.alibaba>2025.0.0.0</spring.cloud.alibaba>
 		<mybatisPlus.version>3.5.17</mybatisPlus.version>
-		<maven-checkstyle-plugin.version>3.2.2</maven-checkstyle-plugin.version>
+		<maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
 		<jacoco-maven-plugin.coverage>0.01</jacoco-maven-plugin.coverage>
-		<jacoco-maven-plugin.version>0.8.8</jacoco-maven-plugin.version>
+		<jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
 		<mysql-drive.version>8.0.33</mysql-drive.version>
 		<druid.version>1.2.16</druid.version>
 		<redis.version>3.1.1</redis.version>
