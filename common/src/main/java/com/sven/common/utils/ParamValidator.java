@@ -2,6 +2,9 @@ package com.sven.common.utils;
 
 import java.util.Set;
 
+import org.hibernate.validator.HibernateValidator;
+import org.springframework.context.i18n.LocaleContextHolder;
+
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -12,7 +15,10 @@ public class ParamValidator {
     private static final Validator validator;
 
 	static {
-		ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
+		ValidatorFactory factory = Validation.byProvider(HibernateValidator.class)
+                .configure()
+                .failFast(true)
+                .buildValidatorFactory();
 		validator = factory.getValidator();
 	}
 
@@ -24,7 +30,9 @@ public class ParamValidator {
                 final String columnName = violation.getPropertyPath().toString();
                 final String message = violation.getMessage();
                 String textMessage = message.replace("{", "").replace("}", "");
-                resultStr.append(textMessage);
+                resultStr
+                    .append(columnName)
+                    .append(TextUtil.getMessage(textMessage, LocaleContextHolder.getLocale().toString()));
                 break;
             }
         }
@@ -41,7 +49,9 @@ public class ParamValidator {
                 final String message = violation.getMessage();
                 // messsage转换成国际化
                 String textMessage = message.replace("{", "").replace("}", "");
-                resultStr.append(textMessage);
+                resultStr
+                    .append(columnName)
+                    .append(TextUtil.getMessage(textMessage, LocaleContextHolder.getLocale().toString()));
                 break;
             }
         }

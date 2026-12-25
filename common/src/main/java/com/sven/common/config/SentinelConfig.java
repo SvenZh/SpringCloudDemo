@@ -14,6 +14,6 @@ public class SentinelConfig {
      */
     @Bean
     public BlockExceptionHandler sentinelBlockExceptionHandler() {
-        return new SentinelBlockExceptionHandler();
+        return new CustomSentinelBlockExceptionHandler();
     }
 }

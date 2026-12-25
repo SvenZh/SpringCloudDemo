@@ -3,6 +3,7 @@ package com.sven.websocket.handler;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
 import jakarta.validation.constraints.NotNull;
 
@@ -12,6 +13,7 @@ import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketHandler;
 import org.springframework.web.socket.WebSocketMessage;
 import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
 
 import com.sven.websocket.manage.WebSocketManage;
 import com.sven.websocket.manage.WebSocketSessionInfo;
@@ -24,8 +26,12 @@ public class TestWebSocketHandler implements WebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+        WebSocketSession decorated = new ConcurrentWebSocketSessionDecorator(
+                session, 10_000, 512 * 1024
+        );
+
         WebSocketSessionInfo sessionInfo = new WebSocketSessionInfo();
-        sessionInfo.setSession(session);
+        sessionInfo.setSession(decorated);
         
         Long uid = Long.valueOf(session.getAttributes().get("uid").toString());
         WebSocketManage.add(uid, sessionInfo);
@@ -56,23 +62,27 @@ public class TestWebSocketHandler implements WebSocketHandler {
         return true;
     }
     
-    public static boolean sendMessage(@NotNull Long uid, String message) {
+    public static boolean sendMessage(@NotNull Long uid, String message) throws Exception {
         WebSocketSessionInfo sessionInfo = WebSocketManage.get(uid);
-
-        if (Objects.nonNull(sessionInfo)) {
-            WebSocketSession session = sessionInfo.getSession();
-            try {
-                session.sendMessage(new TextMessage(message));
-                log.info("websocket发送消息编号uid为: " + uid + "发送消息: " + message);
-                return true;
-            } catch (Exception ex) {
-                log.error("websocket发送消息失败编号uid为: " + uid + "消息: " + message);
-                return false;
-            }
-        } else {
+        if(sessionInfo == null){
             log.error("websocket未连接编号uid号为: " + uid + "消息: " + message);
             return false;
         }
+        WebSocketSession session = sessionInfo.getSession();
+        if (!session.isOpen()) {
+            WebSocketManage.removeAndClose(uid);
+            return false;
+        }
+        CompletableFuture.runAsync(() -> {
+            try {
+                session.sendMessage(new TextMessage(message));
+                log.info("websocket发送消息编号uid为: " + uid + "发送消息: " + message);
+            } catch (Exception ex) {
+                log.error("websocket发送消息失败编号uid为: " + uid + "消息: " + message);
+            }
+        });
+
+        return true;
     }
     
     public static void sendMessageToAll(String message) {

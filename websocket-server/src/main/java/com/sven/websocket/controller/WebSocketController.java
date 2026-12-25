@@ -11,7 +11,7 @@ import com.sven.websocket.handler.TestWebSocketHandler;
 public class WebSocketController {
 
     @GetMapping("/sendMessage/{uid}")
-    public void sendMessageById(@PathVariable("uid") Long uid, @RequestParam("message") String message) {
+    public void sendMessageById(@PathVariable("uid") Long uid, @RequestParam("message") String message) throws Exception {
         TestWebSocketHandler.sendMessage(uid, message);
     }
 

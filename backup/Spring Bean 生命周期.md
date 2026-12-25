@@ -6,6 +6,7 @@
 ## 容器启动阶段
 - ApplicationContextInitializer.initialize：环境配置、Profile 激活、PropertySource 添加
 - EnvironmentPostProcessor.postProcessEnvironment：添加/修改 PropertySource、配置中心集成、解密、Profile激活
+  - ConfigDataEnvironmentPostProcessor: 解析spring.config.import
 
 ## BeanDefinition 加载与注册阶段
 - BeanDefinitionReader
@@ -19,10 +20,11 @@
   - ApplicationListenerDetector：记录是否单例bean
 
 ## BeanDefinition 处理阶段  
-- BeanFactoryPostProcessor.postProcessBeanFactory：读取、修改已注册的 BeanDefinition
-  - BeanDefinitionRegistryPostProcessor.postProcessBeanDefinitionRegistry：读取、新增、修改、删除 BeanDefinition
-    - ConfigurationClassPostProcessor：解析 @Configuration、@ComponentScan、@Import、@ImportResource、@PropertySource
-- PropertySourcesPlaceholderConfigurer：解析配置文件中的 ${...} 占位符，并注册解析器，由PropertyPlaceholderAutoConfiguration自动配置
+- 入口 `AbstractApplicationContext.refresh`
+  - BeanFactoryPostProcessor.postProcessBeanFactory：读取、修改已注册的 BeanDefinition
+    - BeanDefinitionRegistryPostProcessor.postProcessBeanDefinitionRegistry：读取、新增、修改、删除 BeanDefinition
+      - ConfigurationClassPostProcessor：解析 @Configuration、@ComponentScan、@Import、@ImportResource、@PropertySource
+  - PropertySourcesPlaceholderConfigurer：解析配置文件中的 ${...} 占位符，并注册解析器，由PropertyPlaceholderAutoConfiguration自动配置
   
 ## BeanDefinition 存储
 - BeanDefinitionRegistry (接口)
@@ -56,7 +58,7 @@
 - InstantiationAwareBeanPostProcessor.postProcessBeforeInstantiation：返回代理对象
 
 ## 属性赋值
-- InstantiationAwareBeanPostProcessor.postProcessAfterInstantiation：决定是否继续属性赋值
+- InstantiationAwareBeanPostProcessor.postProcessAfterInstantiation：决定是否继续属性赋值, 为True时才实行postProcessProperties
 - InstantiationAwareBeanPostProcessor.postProcessProperties：修改特定bean的属性值
     - AutowiredAnnotationBeanPostProcessor：处理 @Autowired 和 @Value(此时占位符已解析)
     - CommonAnnotationBeanPostProcessor：处理 @Resource 注入

@@ -21,7 +21,7 @@ import com.sven.common.domain.message.ResponseMessage;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class SentinelBlockExceptionHandler implements BlockExceptionHandler {
+public class CustomSentinelBlockExceptionHandler implements BlockExceptionHandler {
 
     @Autowired
     private ObjectMapper objectMapper;

@@ -1,0 +1,5 @@
+ - RequestBodyAdviceAdapter 在请求体被反序列化成Java对象之前或之后，统一做预处理
+   - supports
+   - beforeBodyRead
+   - afterBodyRead
+   - handleEmptyBody
