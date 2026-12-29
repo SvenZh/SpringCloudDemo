@@ -16,7 +16,6 @@ public class DubboMdcFilter implements Filter {
 
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
-        System.out.println("=== DubboMdc Filter 开始 ===");
         RpcContext context = RpcContext.getServiceContext();
 
         if (context.isConsumerSide()) {
@@ -36,7 +35,6 @@ public class DubboMdcFilter implements Filter {
         }
 
         try {
-            System.out.println("=== DubboMdc Filter 结束 ===");
             return invoker.invoke(invocation);
         } finally {
             // 提供端必须在 finally 中清理，防止线程池复用导致上下文串扰

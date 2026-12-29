@@ -26,13 +26,11 @@ public class DubboLogFilter implements Filter {
 
     @Override
     public Result invoke(Invoker<?> invoker, Invocation invocation) throws RpcException {
-        System.out.println("=== DubboLog Filter 开始 ===");
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
         Result result = invoker.invoke(invocation);
         stopWatch.stop();
         recordResult(invoker, invocation, result, stopWatch.getTotalTimeMillis());
-        System.out.println("=== DubboLog Filter 开始 ===");
         return result;
     }
 
