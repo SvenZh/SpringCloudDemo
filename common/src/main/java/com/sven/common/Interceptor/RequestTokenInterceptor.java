@@ -10,10 +10,12 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sven.common.annotation.RequestTokenAnnotation;
+import com.sven.common.constant.UserContextHolder;
 import com.sven.common.domain.message.ErrorDetails;
 import com.sven.common.domain.message.ResponseMessage;
 import com.sven.common.dubbo.server.IRequestTokenValidetionService;
 import com.sven.common.exception.BusinessExceptionEnum;
+import com.sven.common.security.UserInfo;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -49,8 +51,8 @@ public class RequestTokenInterceptor implements HandlerInterceptor {
             if (requestTokenAnnotation != null) {
                 String name = requestTokenAnnotation.name();
                 String requestToken = request.getHeader(name);
-
-                if (StringUtils.isBlank(requestToken) || !requestTokenValidetionService.validetion(requestToken).getData()) {
+                UserInfo userinfo = UserContextHolder.getUser();
+                if (StringUtils.isBlank(requestToken) || !requestTokenValidetionService.validetion(requestToken, userinfo.getId()).getData()) {
                     response.setCharacterEncoding("UTF-8");
                     response.setContentType("application/json; charset=utf-8");
                     response.setStatus(HttpStatus.BAD_REQUEST.value());

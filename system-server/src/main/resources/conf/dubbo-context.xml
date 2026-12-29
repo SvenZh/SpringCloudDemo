@@ -7,8 +7,8 @@
     <context:property-placeholder/>
 
     <dubbo:registry group= "${spring.profiles.active}"/>
-    <dubbo:provider timeout="30000" retries="0" filter="providerFilter" />
-    <dubbo:consumer timeout="25000" retries="0" filter="consumerFilter" check="false" />
+    <dubbo:provider timeout="30000" retries="0" />
+    <dubbo:consumer timeout="25000" retries="0" check="false" />
 
     <import resource="classpath*:conf/dubbo-consumer.xml" />
     <import resource="classpath*:conf/dubbo-provider.xml" />

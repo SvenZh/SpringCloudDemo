@@ -8,4 +8,5 @@ public interface AppConstant {
     public String SIGNING_KEY = "SpringCloudDemo";
     public String VALIDATION_CODE_PREFIX = "validationCode-";
     public String TRACE_ID = "traceId";
+    public String TOKEN_KEY_PREFIX = "request:token:";
 }
