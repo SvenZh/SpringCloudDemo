@@ -11,4 +11,8 @@
                    group="system-server" 
                    version="1.0.0" />
 
+    <dubbo:service interface="com.sven.common.dubbo.server.IRequestTokenValidetionService" 
+                   ref="dubboRequestTokenValidetionService" 
+                   group="system-server" 
+                   version="1.0.0" />
 </beans>
