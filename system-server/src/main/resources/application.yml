@@ -1,25 +1,25 @@
 server:
    port: 10050
 
+_common_nacos: &common_nacos
+  server-addr: ${nacos.host}:${nacos.port}
+  namespace: ${nacos.namespace}
+  username: ${nacos.username}
+  password: ${nacos.password}
+
 spring:
   application:
     name: system-server
   cloud:
     nacos:
       discovery:
-        server-addr: ${nacos.host}:${nacos.port}
-        namespace: ${nacos.namespace}
+        <<: *common_nacos
         group: ${spring.profiles.active}
         service: ${spring.application.name}
-        username: ${nacos.username}
-        password: ${nacos.password}
       config:
-        server-addr: ${nacos.host}:${nacos.port}
-        namespace: ${nacos.namespace}
+        <<: *common_nacos
         file-extension: yml
         group: ${spring.profiles.active}
-        username: ${nacos.username}
-        password: ${nacos.password}
     sentinel:
       eager: true
       transport:
@@ -28,49 +28,34 @@ spring:
       datasource:
         flow:   # 流控规则      
           nacos:
+            <<: *common_nacos
             data-id: ${spring.application.name}-flow-rules
-            server-addr: ${nacos.host}:${nacos.port}
-            namespace: ${nacos.namespace}
-            group-id: SENTINEL_GROUP
+            group-id: ${spring.profiles.active}
             rule-type: flow
-            username: ${nacos.username}
-            password: ${nacos.password}
         param-flow:  # 热点规则
           nacos:
+            <<: *common_nacos
             data-id: ${spring.application.name}-param-rules
-            server-addr: ${nacos.host}:${nacos.port}
-            namespace: ${nacos.namespace}
-            group-id: SENTINEL_GROUP
+            group-id: ${spring.profiles.active}
             rule-type: param-flow
-            username: ${nacos.username}
-            password: ${nacos.password}
         degrade:  # 熔断规则
           nacos:
+            <<: *common_nacos
             data-id: ${spring.application.name}-degrade-rules
-            server-addr: ${nacos.host}:${nacos.port}
-            namespace: ${nacos.namespace}
-            group-id: SENTINEL_GROUP
-            rule-type: param-flow
-            username: ${nacos.username}
-            password: ${nacos.password}
+            group-id: ${spring.profiles.active}
+            rule-type: degrade
         system:  # 系统规则
           nacos:
+            <<: *common_nacos
             data-id: ${spring.application.name}-system-rules
-            server-addr: ${nacos.host}:${nacos.port}
-            namespace: ${nacos.namespace}
-            group-id: SENTINEL_GROUP
-            rule-type: param-flow
-            username: ${nacos.username}
-            password: ${nacos.password}
+            group-id: ${spring.profiles.active}
+            rule-type: system
         authority:  # 授权规则
           nacos:
+            <<: *common_nacos
             data-id: ${spring.application.name}-authority-rules
-            server-addr: ${nacos.host}:${nacos.port}
-            namespace: ${nacos.namespace}
-            group-id: SENTINEL_GROUP
-            rule-type: param-flow
-            username: ${nacos.username}
-            password: ${nacos.password}
+            group-id: ${spring.profiles.active}
+            rule-type: authority
   config:
     import:
       - nacos:${spring.application.name}
@@ -82,21 +67,15 @@ seata:
   config:
     type: nacos
     nacos:
-      server-addr: ${nacos.host}:${nacos.port}
+      <<: *common_nacos
       group: ${spring.profiles.active}
-      namespace: ${nacos.namespace}
-      username: ${nacos.username}
-      password: ${nacos.password}
       dataId: seataServer.properties
   registry:
     type: nacos
     nacos:
       application: seata-server
-      server-addr: ${nacos.host}:${nacos.port}
+      <<: *common_nacos
       group : ${spring.profiles.active}
-      namespace: ${nacos.namespace}
-      username: ${nacos.username}
-      password: ${nacos.password}
   tx-service-group: default_tx_group
   service:
     vgroup-mapping:

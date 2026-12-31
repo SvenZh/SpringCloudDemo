@@ -7,6 +7,8 @@ import org.springframework.context.annotation.Configuration;
 
 import com.alibaba.csp.sentinel.adapter.dubbo3.config.DubboAdapterGlobalConfig;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
+import com.alibaba.csp.sentinel.slots.block.authority.AuthorityException;
+import com.alibaba.csp.sentinel.slots.block.degrade.DegradeException;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowException;
 import com.alibaba.csp.sentinel.slots.block.flow.param.ParamFlowException;
 import com.alibaba.csp.sentinel.slots.system.SystemBlockException;
@@ -45,12 +47,16 @@ public class DubboSentinelConfig {
     private String getErrorMessage(BlockException ex) {
         if (ex instanceof FlowException) {
             return "系统繁忙，请稍后再试";
+        } else if (ex instanceof DegradeException) {
+            return "服务暂时不可用，请稍后重试";
         } else if (ex instanceof ParamFlowException) {
             return "热点参数限流，请稍后重试";
         } else if (ex instanceof SystemBlockException) {
             return "系统保护，请稍后再试";
+        } else if (ex instanceof AuthorityException) {
+            return "无权限访问";
         } else {
-            return "访问过于频繁，请稍后再试";
+            return "未知错误，请稍后再试";
         }
     }
 }

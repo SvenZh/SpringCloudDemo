@@ -10,10 +10,14 @@ spring:
         server-addr: ${nacos.host}:${nacos.port}
         namespace: ${nacos.namespace}
         group: ${spring.profiles.active}
+        username: ${nacos.username}
+        password: ${nacos.password}
         service: ${spring.application.name}
       config:
         server-addr: ${nacos.host}:${nacos.port}
         namespace: ${nacos.namespace}
+        username: ${nacos.username}
+        password: ${nacos.password}
         file-extension: yml
         group: ${spring.profiles.active}
   config:
